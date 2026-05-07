@@ -73,8 +73,8 @@ export default function DrinkSearch() {
     function traduzirTipo(tipo) {
         const traducoes = {
             Alcoholic: "Alcoólico",
-            "Non alcoholic": "Não alcoólico",
-            Optional_alcohol: "Álcool opcional",
+            "Non alcoholic": "Não é alcoólico",
+            Optional_alcohol: "Álcool é opcional",
         };
 
         return traducoes[tipo] || tipo;
