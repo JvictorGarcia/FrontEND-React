@@ -37,11 +37,11 @@ function App() {
   </Typography>
 
   <Typography variant="body2" sx={{ mt: 1 }}>
-    Projeto React SPA utilizando API pública.
+    Projeto em React SPA utilizando API pública.
   </Typography>
 
   <Typography variant="body2" sx={{ mt: 2, color: "#ffb74d" }}>
-    Desenvolvido por José Victor Garcia
+    Desenvolvido por José Victor Garcia.
   </Typography>
 </Box>
       </Box>
