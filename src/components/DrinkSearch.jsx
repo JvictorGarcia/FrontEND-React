@@ -17,9 +17,10 @@ import { buscarDrinksPorNome } from "../contexts/drinkApi";
 import { useDrink } from "../contexts/DrinkContext";
 
 export default function DrinkSearch() {
-    const [termoBusca, setTermoBusca] = useState("");
+    const [termoBusca, setTermoBusca] = useState("");// Estado local que guarda o texto digitado no campo de busca
     const { drinks, setDrinks, loading, setLoading, erro, setErro } = useDrink();
-
+    // useMemo usado para ordenar os drinks por nome
+    // Ele só recalcula quando a lista de drinks mudar
     const drinksOrdenados = useMemo(() => {
         return [...drinks].sort((a, b) => a.strDrink.localeCompare(b.strDrink));
     }, [drinks]);
@@ -36,7 +37,7 @@ export default function DrinkSearch() {
             setErro("");
             setDrinks([]);
 
-            const resultado = await buscarDrinksPorNome(termoBusca);
+            const resultado = await buscarDrinksPorNome(termoBusca);   // Chama a função que busca os dados na API
 
             if (resultado.length === 0) {
                 setErro("Nenhum drink encontrado com esse nome.");
@@ -117,9 +118,9 @@ export default function DrinkSearch() {
                         label="Nome do drink"
                         placeholder="Ex: margarita, mojito, martini"
                         value={termoBusca}
-                        onChange={(e) => setTermoBusca(e.target.value)}
+                        onChange={(e) => setTermoBusca(e.target.value)}  // Atualiza o estado a cada letra digitada
                         onKeyDown={(e) => {
-                            if (e.key === "Enter") buscarDrinks();
+                            if (e.key === "Enter") buscarDrinks();// Permite buscar apertando Enter
                         }}
                         variant="filled"
                         InputLabelProps={{
@@ -207,7 +208,7 @@ export default function DrinkSearch() {
                                     },
                                 }}
                             >
-                                <CardMedia
+                                <CardMedia //imagem do Drink
                                     component="img"
                                     image={drink.strDrinkThumb}
                                     alt={drink.strDrink}
@@ -234,7 +235,7 @@ export default function DrinkSearch() {
                                             minHeight: 64,
                                         }}
                                     >
-                                        {drink.strDrink}
+                                        {drink.strDrink}{/* Nome do drink */}
                                     </Typography>
 
                                     <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap", mb: 2 }}>
@@ -266,7 +267,7 @@ export default function DrinkSearch() {
                                             }}
                                         />
                                     </Box>
-
+                                            {/* Informações adicionais */}
                                     <Typography
                                         variant="body2"
                                         sx={{ color: "#cfcfcf", mb: 1 }}
