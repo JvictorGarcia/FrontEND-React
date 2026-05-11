@@ -17,7 +17,7 @@ import { buscarDrinksPorNome } from "../contexts/drinkApi";
 import { useDrink } from "../contexts/DrinkContext";
 
 export default function DrinkSearch() {
-    const [termoBusca, setTermoBusca] = useState("");// Estado local que guarda o texto digitado no campo de busca
+    const [termoBusca, setTermoBusca] = useState("");// local que guarda o texto digitado no campo de busca
     const { drinks, setDrinks, loading, setLoading, erro, setErro } = useDrink();
     // useMemo usado para ordenar os drinks por nome
     // Ele só recalcula quando a lista de drinks mudar
@@ -25,6 +25,7 @@ export default function DrinkSearch() {
         return [...drinks].sort((a, b) => a.strDrink.localeCompare(b.strDrink));
     }, [drinks]);
 
+    // Validação: impede a busca se o campo estiver vazio
     async function buscarDrinks() {
         if (!termoBusca.trim()) {
             setErro("Digite o nome de um drink antes de buscar.");
@@ -44,11 +45,11 @@ export default function DrinkSearch() {
                 return;
             }
 
-            setDrinks(resultado);
+            setDrinks(resultado);// Salva os drinks encontrados no contexto
         } catch {
             setErro("Erro ao buscar drinks. Tente novamente.");
         } finally {
-            setLoading(false);
+            setLoading(false);// Desativa o carregamento no final da busca
         }
     }
     function traduzirCategoria(categoria) {
